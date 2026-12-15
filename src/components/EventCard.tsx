@@ -16,7 +16,7 @@ interface Props {
 const EventCard = ({ title, image, slug, location, date, time }: Props) => {
   return (
     <Link
-      href={"events"}
+      href={`/events/${slug}`}
       id="event-card"
       onClick={() =>
         posthog.capture("event_card_clicked", {

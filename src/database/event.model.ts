@@ -16,7 +16,7 @@ export interface IEvent {
   organizer: string;
   agenda: string[];
   tags: string[];
-  slug?: string; // Generated in the pre-save hook.
+  slug: string; // Generated in the pre-save hook.
   createdAt: Date;
   updatedAt: Date;
 }
