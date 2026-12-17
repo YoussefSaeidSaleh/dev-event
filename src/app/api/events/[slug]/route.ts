@@ -5,8 +5,8 @@ import { NextResponse, type NextRequest } from "next/server";
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_SLUG_LENGTH = 100;
 
-// Matches the slugs produced by the Event pre-save hook (slugify + numeric
-// collision suffix), so trimming is the only normalization applied.
+// Matches the slugs produced by the Event pre-save hook (slugify only), so
+// trimming is the only normalization applied.
 function isValidSlug(slug: string): boolean {
   return slug.length <= MAX_SLUG_LENGTH && SLUG_PATTERN.test(slug);
 }

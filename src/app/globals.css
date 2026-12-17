@@ -127,9 +127,9 @@
     @apply font-schibsted-grotesk text-2xl font-bold;
   }
 
-  /* ul {
+  ul {
     @apply list-disc list-inside;
-  } */
+  }
 }
 
 @layer components {
@@ -171,9 +171,9 @@
   @apply list-none grid md:grid-cols-3 gap-10 sm:grid-cols-2 grid-cols-1;
 }
 
-  /* .events {
+  .events {
     @apply grid md:grid-cols-3 gap-10 sm:grid-cols-2 grid-cols-1;
-  } */
+  }
 
   #event-card {
     @apply flex flex-col gap-3;
