@@ -32,7 +32,7 @@ const requiredString = {
 } as const;
 
 // Slugs are derived from the title: lowercase, hyphenated, special characters stripped.
-function slugify(title: string): string {
+export function slugify(title: string): string {
   const slug = title
     .toLowerCase()
     .trim()
@@ -125,26 +125,26 @@ const eventSchema = new Schema<IEvent>(
   { timestamps: true },
 );
 
+// Case-insensitive collation (strength 2) used to enforce unique event titles.
+export const EVENT_TITLE_COLLATION = {
+  locale: "en",
+  strength: 2,
+} as const;
+
 // Declared once here; the slug path must not also set `unique: true`.
 eventSchema.index({ slug: 1 }, { unique: true });
+eventSchema.index(
+  { title: 1 },
+  { unique: true, collation: EVENT_TITLE_COLLATION },
+);
 
 // These hooks run on `save()` only; `insertMany()` and `findOneAndUpdate()`
 // bypass them.
 eventSchema.pre("save", async function () {
-  // Slugs are regenerated only when the title changes; collisions get -2, -3, ...
+  // Slugs are regenerated only when the title changes. Slug collisions are
+  // rejected by the unique slug index instead of being suffixed.
   if (this.isModified("title")) {
-    const base = slugify(this.title);
-    let candidate = base;
-
-    for (
-      let suffix = 2;
-      await Event.exists({ slug: candidate, _id: { $ne: this._id } });
-      suffix += 1
-    ) {
-      candidate = `${base}-${suffix}`;
-    }
-
-    this.slug = candidate;
+    this.slug = slugify(this.title);
   }
 
   // Date/time normalization: invalid input throws a clear error.
